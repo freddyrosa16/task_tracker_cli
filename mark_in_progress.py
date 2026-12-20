@@ -7,5 +7,5 @@ def mark_in_progress(file_path, arg):
     for task in tasks:
         if int(task['id']) == int(arg):
             task['status'] = 'In Progress'
-            task['updateAt'] = datetime.datetime.now().isoformat()
+            task['updatedAt'] = datetime.datetime.now().isoformat()
     save_tasks(file_path, tasks)
