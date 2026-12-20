@@ -1,5 +1,5 @@
 import json
 
-def save_tasks(file_path):
+def save_tasks(file_path, tasks):
     with open(file_path, 'w') as file:
-        json.dumps(file)
+        json.dump(tasks, file, indent=4)

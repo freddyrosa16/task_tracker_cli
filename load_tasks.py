@@ -6,22 +6,24 @@ def load_tasks(file_path):
     try:
         if not os.path.exists(file_path):
             with open(file_path, 'w') as file:
-                json.dump('[]', file)
+                json.dump([], file)
                 return []
         else:
             if os.path.getsize(file_path) == 0:
                 with open(file_path, 'w') as file:
-                    json.dump('[]', file)
+                    json.dump([], file)
                     return []
             with open(file_path, 'r') as file:
                 data = json.load(file)
+                if data == []:
+                    return []
             if not isinstance(data, list):
                 with open(file_path, 'w') as file:
-                    json.dump('[]', file)
+                    json.dump([], file)
                     return []
-            if not isinstance(data[1], dict):
+            if not isinstance(data[0], dict):
                 with open(file_path, 'w') as file:
-                    json.dump('[]', file)
+                    json.dump([], file)
                     return []
             return data
     except Exception as e:
