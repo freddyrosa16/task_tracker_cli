@@ -9,10 +9,8 @@ def listing(file_path, arg):
         for task in tasks:
             if task['status'] == 'Done':
                 list_status.append(task)
-                return list_status
             elif task['status'] == 'In Progress':
                 list_status.append(task)
-                return list_status
             elif task['status'] == 'Todo':
                 list_status.append(task)
-                return list_status
+    return list_status
