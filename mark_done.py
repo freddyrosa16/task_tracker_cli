@@ -6,6 +6,6 @@ def mark_done(file_path, arg):
     tasks = load_tasks(file_path)
     for task in tasks:
         if int(task['id']) == int(arg):
-            task['status'] = 'Done'
+            task['status'] = 'done'
             task['updateAt'] = datetime.datetime.now().isoformat()
     save_tasks(file_path, tasks)

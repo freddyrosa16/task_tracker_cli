@@ -15,10 +15,10 @@ def add(file_path, description):
         new_id = max_number + 1
 
     task_description = description
-    status = 'Todo'
+    status = 'todo'
     createdAt = datetime.datetime.now().isoformat()
     updatedAt = datetime.datetime.now().isoformat()
-    
+
     new_task = {
             'id': new_id,
             'description': task_description,

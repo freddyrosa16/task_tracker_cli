@@ -7,10 +7,10 @@ def listing(file_path, arg):
         return tasks
     else:
         for task in tasks:
-            if task['status'] == 'Done':
+            if task['status'] == arg[1]:
                 list_status.append(task)
-            elif task['status'] == 'In Progress':
+            elif task['status'] == arg[1]:
                 list_status.append(task)
-            elif task['status'] == 'Todo':
+            elif task['status'] == arg[1]:
                 list_status.append(task)
     return list_status
