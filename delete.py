@@ -8,3 +8,4 @@ def delete(file_path, arg):
             tasks.pop(index)
 
     save_tasks(file_path, tasks)
+    return tasks

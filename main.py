@@ -5,6 +5,7 @@ from update import update
 from delete import delete
 from mark_in_progress import mark_in_progress
 from mark_done import mark_done
+from listings import listing
 
 def main():
     file_path = 'tasks.json'
@@ -14,21 +15,24 @@ def main():
         sys.exit(1)
 
     if args[0] == 'add':
-        add(file_path, args[1])
-        print("Task has been created")
-    if args[0] == 'update':
-        update(file_path, args[2], args[1])
-        print("Task has been updated")
-    if args[0] == 'delete':
-        delete(file_path, args[1])
+        print(add(file_path, args[1]))
+        print('Task has been created')
+    elif args[0] == 'update':
+        print(update(file_path, args[2], args[1]))
+        print('Task has been updated')
+    elif args[0] == 'delete':
+        print(delete(file_path, args[1]))
         print('Task has been deleted')
-    if args[0] == "mark-in-progress":
-        mark_in_progress(file_path, args[1])
+    elif args[0] == 'mark-in-progress':
+        print(mark_in_progress(file_path, args[1]))
         print('Task status now in "in status"')
-    if args[0] == "mark-done":
-        mark_done(file_path, args[1])
+    elif args[0] == 'mark-done':
+        print(mark_done(file_path, args[1]))
         print('Task status now in "Done"')
-
+    elif args[0] == 'list':
+        print(listing(file_path, args))
+    else:
+        print('Write the correct command: add, update, delete, mark-in-progress, mark-done, list, list <status>.')
 
 
 if __name__ == '__main__':

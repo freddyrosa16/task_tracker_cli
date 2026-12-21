@@ -10,3 +10,4 @@ def update(file_path, description, arg):
             task['updatedAt'] = datetime.datetime.now().isoformat()
 
     save_tasks(file_path, tasks)
+    return tasks

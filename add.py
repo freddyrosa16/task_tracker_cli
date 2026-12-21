@@ -28,3 +28,4 @@ def add(file_path, description):
             }
     tasks.append(new_task)
     save_tasks(file_path, tasks)
+    return tasks

@@ -9,3 +9,4 @@ def mark_done(file_path, arg):
             task['status'] = 'done'
             task['updatedAt'] = datetime.datetime.now().isoformat()
     save_tasks(file_path, tasks)
+    return tasks
